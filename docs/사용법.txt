@@ -1,5 +1,5 @@
-실행.command를 더블클릭하면 앱을 실행합니다. 앱이 없으면 먼저 빌드합니다.
-소스 수정 후에는 빌드.command를 실행하세요.
+run.command를 더블클릭하면 앱을 실행합니다. 앱이 없으면 먼저 빌드합니다.
+소스 수정 후에는 build.command를 실행하세요.
 생성된 앱: dist/Caffeinate.app
 메뉴바 ☕ ON/OFF에서 켜기·끄기·종료를 선택합니다.
 자세한 내용은 README.md를 참고하세요.
