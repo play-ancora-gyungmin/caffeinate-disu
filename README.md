@@ -1,37 +1,37 @@
 # Caffeinate
 
-`caffeinate -disu`를 실행하는 macOS 메뉴바 앱입니다. 앱을 열면 즉시 잠자기 방지를 켜고, 메뉴바의 ☕ ON/OFF에서 켜기·끄기·종료를 선택합니다. 앱 종료 시 잠자기 방지도 해제합니다.
+A macOS menu bar app that runs `caffeinate -disu` to keep your Mac awake. Opening the app immediately enables sleep prevention. Use the ☕ ON/OFF menu bar item to turn it on or off, or quit the app. Quitting also stops sleep prevention.
 
-## 실행
+## Run
 
-Finder에서 `실행.command`를 더블클릭합니다. 앱이 없으면 먼저 빌드합니다. 빌드 후에는 `dist/Caffeinate.app`을 직접 열거나 Dock에 추가할 수 있습니다.
+Double-click `실행.command` in Finder. It builds the app first if needed. Once built, you can open `dist/Caffeinate.app` directly or add it to the Dock.
 
-## 개발 및 빌드
+## Development and Build
 
-macOS와 Xcode Command Line Tools가 필요합니다. 별도 패키지 의존성은 없습니다.
+Requires macOS and Xcode Command Line Tools. No additional package dependencies are needed.
 
 ```sh
 ./scripts/build.sh
 open dist/Caffeinate.app
 ```
 
-소스를 수정한 뒤에는 앱을 종료하고 다시 빌드하세요. `빌드.command`를 더블클릭해도 됩니다. 빌드는 현재 Mac 아키텍처를 대상으로 하며 로컬 실행용 임시 서명을 적용합니다. 다른 Mac용 배포 및 공증은 포함하지 않습니다.
+After changing the source, quit the app and rebuild it. You can also double-click `빌드.command` to build. The build targets your Mac's current architecture and applies an ad hoc signature for local use. Distribution to other Macs and notarization are not included.
 
-## 구성
+## Project Structure
 
-- `Sources/main.swift`: 메뉴바 및 caffeinate 프로세스 관리
-- `Resources/Info.plist`: 앱 번들 설정
-- `scripts/build.sh`: 컴파일, 앱 번들 생성, 서명 검증
-- `실행.command` / `빌드.command`: Finder 실행 진입점
-- `dist/`: 생성되는 앱
-- `.build/`: 재생성 가능한 컴파일 캐시
-- `docs/사용법.txt`: 간단한 사용 안내
+- `Sources/main.swift`: Menu bar UI and caffeinate process management
+- `Resources/Info.plist`: App bundle settings
+- `scripts/build.sh`: Compilation, app bundle creation, and signature verification
+- `실행.command` / `빌드.command`: Finder shortcuts for launching and building the app
+- `dist/`: Generated app
+- `.build/`: Regenerable compiler cache
+- `docs/사용법.txt`: Quick usage guide in Korean
 
-## 동작 확인
+## Verify Sleep Prevention
 
 ```sh
 pgrep -fl caffeinate
 pmset -g assertions
 ```
 
-`caffeinate -disu -w <앱 PID>`와 해당 프로세스의 잠자기 방지 항목을 확인하세요. 메뉴바에서 끄면 해당 caffeinate 프로세스가 종료되어야 합니다. 다른 앱이 보유한 assertion은 남을 수 있습니다. `-s`는 전원 연결 시 적용되며, 덮개를 닫았을 때 잠자기를 막는 용도는 아닙니다.
+Look for `caffeinate -disu -w <app PID>` and its sleep prevention assertions. Turning sleep prevention off from the menu bar should terminate that caffeinate process. Assertions held by other apps may remain. The `-s` flag applies only while connected to AC power; it does not prevent sleep when the lid is closed.
