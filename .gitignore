@@ -1,3 +1,7 @@
 .DS_Store
 .build/
 dist/
+
+# Local agent instructions and development plan
+/AGENTS.md
+/ROADMAP.md
