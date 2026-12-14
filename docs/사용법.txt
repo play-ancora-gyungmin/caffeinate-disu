@@ -1,3 +1,5 @@
+실행은 macOS 14 이상, 빌드는 Xcode 16 이상이 필요합니다.
+Xcode에서는 Caffeinate.xcodeproj를 열고 My Mac을 선택한 뒤 ⌘R로 실행합니다. ⌘U로 테스트합니다.
 run.command를 더블클릭하면 앱을 실행합니다. 앱이 없으면 먼저 빌드합니다.
 소스 수정 후에는 build.command를 실행하세요.
 생성된 앱: dist/Caffeinate.app

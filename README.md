@@ -8,7 +8,9 @@ Double-click `run.command` in Finder. It builds the app first if needed. Once bu
 
 ## Development and Build
 
-Requires macOS and Xcode Command Line Tools. No additional package dependencies are needed.
+Requires macOS 14 or later to run and Xcode 16 or later to build. Open `Caffeinate.xcodeproj`, select the Caffeinate scheme and My Mac, then use Command-R to run or Command-U to test. Quit any running copy before launching another build.
+
+The Finder and shell scripts use `/Applications/Xcode.app` by default. Set `DEVELOPER_DIR` to another Xcode developer directory if needed. No additional package dependencies are needed.
 
 ```sh
 ./scripts/build.sh
@@ -19,12 +21,14 @@ After changing the source, quit the app and rebuild it. You can also double-clic
 
 ## Project Structure
 
+- `Caffeinate.xcodeproj`: macOS app, shared scheme and unit test target
+- `Tests/`: Menu bar bundle checks
 - `Sources/main.swift`: Menu bar UI and caffeinate process management
 - `Resources/Info.plist`: App bundle settings
 - `scripts/build.sh`: Compilation, app bundle creation, and signature verification
 - `run.command` / `build.command`: Finder shortcuts for launching and building the app
 - `dist/`: Generated app
-- `.build/`: Regenerable compiler cache
+- `.build/`: Xcode build products and caches
 - `docs/사용법.txt`: Quick usage guide in Korean
 
 ## Verify Sleep Prevention
