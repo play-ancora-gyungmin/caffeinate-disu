@@ -10,8 +10,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         status = StatusBarController(session: session)
         session.onChange = { [weak self] state in
             guard let self else { return }
+            if state == .startFailed {
+                let alert = NSAlert()
+                alert.alertStyle = .critical
+                alert.messageText = String(localized: "Could not confirm sleep prevention after four attempts. Caffeinate will quit.")
+                alert.addButton(withTitle: String(localized: "Quit"))
+                NSApp.activate()
+                alert.runModal()
+                NSApp.terminate(nil)
+                return
+            }
             status?.refresh(state)
-            if quitting && (state == .off || state == .startFailed || state == .stopFailed) {
+            if quitting && (state == .off || state == .stopFailed) {
                 quitting = false
                 NSApp.reply(toApplicationShouldTerminate: state != .stopFailed)
             }
@@ -20,9 +30,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
-        if session.state == .off || session.state == .startFailed { return .terminateNow }
-        quitting = true
+        if session.state == .startFailed { return .terminateNow }
         session.stop()
+        if session.state == .off { return .terminateNow }
+        quitting = true
         return .terminateLater
     }
 }

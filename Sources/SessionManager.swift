@@ -12,7 +12,8 @@ protocol SleepEngine: AnyObject {
 
 @MainActor
 final class SessionManager {
-    enum State { case off, starting, running, stopping, rollingBack, startFailed, stopFailed }
+    enum State { case off, starting, running, stopping, interrupted, startFailed, stopFailed }
+    private var retry: Task<Void, Never>?
     private let engine: SleepEngine
     private let log = Logger(subsystem: "local.ancora.caffeinate", category: "Session")
     var onChange: ((State) -> Void)?
@@ -26,48 +27,52 @@ final class SessionManager {
             guard let self else { return }
             switch state {
             case .stopping, .stopFailed: state = .off
-            case .rollingBack: state = .startFailed
+            case .starting, .startFailed: break
             default:
                 log.error("caffeinate exited unexpectedly (status \(status))")
-                state = .startFailed
+                state = .interrupted
             }
         }
     }
 
     func start() {
-        guard state == .off || state == .startFailed, engine.child == nil else { return }
+        guard state == .off || state == .interrupted else { return }
+        state = .starting
+        checkStart(retries: 3)
+    }
+
+    private func checkStart(retries: Int) {
         do {
-            try engine.start()
-            state = .starting
-            checkStart(20)
+            if engine.child == nil { try engine.start() }
+            if engine.isReady() {
+                state = .running
+                return
+            }
         } catch {
             log.error("Launch failed: \(error.localizedDescription, privacy: .public)")
+        }
+
+        guard retries > 0 else {
+            log.error("Could not confirm sleep prevention after four attempts")
+            engine.stop()
             state = .startFailed
+            return
+        }
+        retry = Task { [weak self] in
+            do { try await Task.sleep(for: .milliseconds(300)) }
+            catch { return }
+            self?.checkStart(retries: retries - 1)
         }
     }
 
-    private func checkStart(_ remaining: Int) {
-        guard state == .starting, let child = engine.child else { return }
-        if engine.isReady() {
-            state = .running
-        } else if remaining == 0 {
-            log.error("Missing idle assertions for PID \(child.processIdentifier)")
-            stop(afterFailedStart: true)
-        } else {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak self] in
-                guard self?.engine.child === child else { return }
-                self?.checkStart(remaining - 1)
-            }
-        }
-    }
-
-    func stop(afterFailedStart: Bool = false) {
-        guard state != .stopping, state != .rollingBack else { return }
+    func stop() {
+        guard state != .stopping else { return }
+        retry?.cancel()
         guard let child = engine.child else {
             state = .off
             return
         }
-        state = afterFailedStart ? .rollingBack : .stopping
+        state = .stopping
         engine.stop()
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
             guard let self, engine.child === child else { return }

@@ -110,6 +110,16 @@
           }
         }
       }
+    },
+    "Could not confirm sleep prevention after four attempts. Caffeinate will quit.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠자기 방지 상태를 네 번 확인했지만 성공하지 못했습니다. Caffeinate를 종료합니다."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

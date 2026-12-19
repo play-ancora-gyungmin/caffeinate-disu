@@ -2,7 +2,7 @@
 
 A macOS menu bar app that runs `caffeinate -disu` to keep your Mac awake. Opening the app immediately enables sleep prevention. Use the ☕ ON/OFF menu bar item to turn it on or off, or quit the app. Quitting also stops sleep prevention.
 
-The menu bar shows ☕ … while starting or stopping. ON appears after the app confirms both idle sleep assertions for its own child process. If ☕ ! appears, open the menu to retry starting or stopping. If stopping times out during quit, the app stays open so you can retry.
+The menu bar shows ☕ … while starting or stopping. ON appears after the app confirms both idle sleep assertions for its own child process. If startup cannot be confirmed, the app retries three times at 300 ms intervals. After the fourth failure it requests termination of its child and quits when you dismiss the alert. If an active session ends unexpectedly or stopping fails, use the ☕ ! menu to retry. If stopping times out during quit, the app stays open so you can retry.
 
 ## Run
 

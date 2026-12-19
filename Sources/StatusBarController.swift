@@ -28,9 +28,9 @@ final class StatusBarController: NSObject {
             display = ("ON", String(localized: "Sleep prevention is on · caffeinate -disu"), String(localized: "Turn Off"))
         case .starting:
             display = ("…", String(localized: "Starting…"), String(localized: "Turn Off"))
-        case .stopping, .rollingBack:
+        case .stopping, .startFailed:
             display = ("…", String(localized: "Stopping…"), String(localized: "Stopping…"))
-        case .startFailed:
+        case .interrupted:
             display = ("!", String(localized: "Sleep prevention failed or stopped unexpectedly"), String(localized: "Retry Start"))
         case .stopFailed:
             display = ("!", String(localized: "Could not stop sleep prevention"), String(localized: "Retry Stop"))
@@ -38,12 +38,12 @@ final class StatusBarController: NSObject {
         item.button?.title = "☕ " + display.0
         item.button?.toolTip = display.1
         toggleItem.title = display.2
-        toggleItem.isEnabled = state != .stopping && state != .rollingBack
+        toggleItem.isEnabled = state != .stopping && state != .startFailed
     }
 
     @objc private func toggle() {
         switch session.state {
-        case .off, .startFailed: session.start()
+        case .off, .interrupted: session.start()
         default: session.stop()
         }
     }

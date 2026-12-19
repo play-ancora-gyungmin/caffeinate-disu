@@ -4,16 +4,22 @@ import XCTest
 private final class FakeEngine: SleepEngine {
     var child: Process?
     var onExit: ((Int32) -> Void)?
-    var ready = true
+    var checks = 0
+    var readyAt = 1
+    var launches = 0
     var failLaunch = false
     var stops = 0
 
     func start() throws {
+        launches += 1
         if failLaunch { throw CocoaError(.fileNoSuchFile) }
         child = Process() // Identity only. Never launched.
     }
 
-    func isReady() -> Bool { ready }
+    func isReady() -> Bool {
+        checks += 1
+        return checks >= readyAt
+    }
     func stop() { stops += 1 }
     func exit() {
         child = nil
@@ -36,17 +42,13 @@ final class SessionTests: XCTestCase {
     func testLifecycle() async {
         let engine = FakeEngine()
         let session = SessionManager(engine: engine)
-        engine.failLaunch = true
-        session.start()
-        XCTAssertEqual(session.state, .startFailed)
-        engine.failLaunch = false
         session.start()
         let first = engine.child
         session.start()
         XCTAssertTrue(first === engine.child)
         XCTAssertEqual(session.state, .running)
         engine.exit()
-        XCTAssertEqual(session.state, .startFailed)
+        XCTAssertEqual(session.state, .interrupted)
         session.start()
         session.stop()
         session.stop()
@@ -59,12 +61,11 @@ final class SessionTests: XCTestCase {
     }
 
     @MainActor
-    func testMissingAssertionsAndStopRetry() async throws {
+    func testStopRetry() async throws {
         let engine = FakeEngine()
         let session = SessionManager(engine: engine)
-        engine.ready = false
         session.start()
-        XCTAssertEqual(session.state, .starting)
+        session.stop()
         for _ in 0..<160 {
             if session.state == .stopFailed { break }
             try await Task.sleep(for: .milliseconds(25))
@@ -74,6 +75,37 @@ final class SessionTests: XCTestCase {
         session.stop()
         XCTAssertEqual(engine.stops, 2)
         engine.exit()
+        XCTAssertEqual(session.state, .off)
+    }
+
+    @MainActor
+    func testStartupRetries() async throws {
+        for readyAt in [4, 5] {
+            let engine = FakeEngine()
+            let session = SessionManager(engine: engine)
+            engine.readyAt = readyAt
+            session.start()
+            XCTAssertEqual(session.state, .starting)
+            for _ in 0..<120 {
+                if session.state != .starting { break }
+                try await Task.sleep(for: .milliseconds(25))
+            }
+            XCTAssertEqual(engine.launches, 1)
+            XCTAssertEqual(engine.checks, 4)
+            XCTAssertEqual(session.state, readyAt == 4 ? .running : .startFailed)
+            XCTAssertEqual(engine.stops, readyAt == 4 ? 0 : 1)
+        }
+    }
+
+    @MainActor
+    func testCancelDuringLaunchRetry() async throws {
+        let engine = FakeEngine()
+        let session = SessionManager(engine: engine)
+        engine.failLaunch = true
+        session.start()
+        session.stop()
+        try await Task.sleep(for: .milliseconds(400))
+        XCTAssertEqual(engine.launches, 1)
         XCTAssertEqual(session.state, .off)
     }
 }
