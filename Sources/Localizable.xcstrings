@@ -1,0 +1,116 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Quit": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "종료"
+          }
+        }
+      }
+    },
+    "Sleep prevention is off": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠자기 방지 꺼짐"
+          }
+        }
+      }
+    },
+    "Turn On": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠자기 방지 켜기"
+          }
+        }
+      }
+    },
+    "Sleep prevention is on · caffeinate -disu": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠자기 방지 실행 중 · caffeinate -disu"
+          }
+        }
+      }
+    },
+    "Turn Off": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠자기 방지 끄기"
+          }
+        }
+      }
+    },
+    "Starting…": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠자기 방지 시작 중…"
+          }
+        }
+      }
+    },
+    "Stopping…": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠자기 방지 해제 중…"
+          }
+        }
+      }
+    },
+    "Sleep prevention failed or stopped unexpectedly": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠자기 방지 시작 실패 또는 예기치 않은 종료"
+          }
+        }
+      }
+    },
+    "Retry Start": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠자기 방지 시작 재시도"
+          }
+        }
+      }
+    },
+    "Could not stop sleep prevention": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠자기 방지를 해제할 수 없습니다"
+          }
+        }
+      }
+    },
+    "Retry Stop": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠자기 방지 해제 재시도"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -2,6 +2,8 @@
 
 A macOS menu bar app that runs `caffeinate -disu` to keep your Mac awake. Opening the app immediately enables sleep prevention. Use the ☕ ON/OFF menu bar item to turn it on or off, or quit the app. Quitting also stops sleep prevention.
 
+The menu bar shows ☕ … while starting or stopping. ON appears after the app confirms both idle sleep assertions for its own child process. If ☕ ! appears, open the menu to retry starting or stopping. If stopping times out during quit, the app stays open so you can retry.
+
 ## Run
 
 Double-click `run.command` in Finder. It builds the app first if needed. Once built, you can open `dist/Caffeinate.app` directly or add it to the Dock.
@@ -21,9 +23,11 @@ After changing the source, quit the app and rebuild it. You can also double-clic
 
 ## Project Structure
 
+See the [changelog](CHANGELOG.md) for version history.
+
 - `Caffeinate.xcodeproj`: macOS app, shared scheme and unit test target
-- `Tests/`: Menu bar bundle checks
-- `Sources/main.swift`: Menu bar UI and caffeinate process management
+- `Tests/`: Bundle and session tests using simulated power requests
+- `Sources/`: AppKit entry point, menu bar controller, session state, caffeinate process management and localized strings
 - `Resources/Info.plist`: App bundle settings
 - `scripts/build.sh`: Compilation, app bundle creation, and signature verification
 - `run.command` / `build.command`: Finder shortcuts for launching and building the app

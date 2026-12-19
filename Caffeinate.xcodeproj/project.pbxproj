@@ -27,8 +27,19 @@
 		CAFE00000000000000000031 /* CaffeinateTests.xctest */ = {isa = PBXFileReference; path = CaffeinateTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		CAFE00000000000000000042 = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				SessionManager.swift,
+				SleepPrevention.swift,
+			);
+			target = CAFE00000000000000000030 /* CaffeinateTests */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		CAFE00000000000000000004 /* Sources */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Sources; sourceTree = "<group>"; };
+		CAFE00000000000000000004 /* Sources */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (CAFE00000000000000000042,); explicitFileTypes = {}; explicitFolders = (); path = Sources; sourceTree = "<group>"; };
 		CAFE00000000000000000005 /* Tests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Tests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
