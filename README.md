@@ -23,7 +23,7 @@ After changing the source, quit the app and rebuild it. You can also double-clic
 
 ## Project Structure
 
-See the [changelog](CHANGELOG.md) and [v0.2 implementation notes and development plan (Korean)](docs/v0.2.md).
+See the [changelog](CHANGELOG.md) and [v0.2 implementation notes and development plan (Korean)](docs/development.md).
 
 - `Caffeinate.xcodeproj`: macOS app, shared scheme and unit test target
 - `Tests/`: Bundle and session tests using simulated power requests
@@ -33,7 +33,7 @@ See the [changelog](CHANGELOG.md) and [v0.2 implementation notes and development
 - `run.command` / `build.command`: Finder shortcuts for launching and building the app
 - `dist/`: Generated app
 - `.build/`: Xcode build products and caches
-- `docs/사용법.txt`: Quick usage guide in Korean
+- `docs/usage.txt`: Quick usage guide in Korean
 
 ## Verify Sleep Prevention
 
