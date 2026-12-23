@@ -23,7 +23,7 @@ After changing the source, quit the app and rebuild it. You can also double-clic
 
 ## Project Structure
 
-See the [changelog](CHANGELOG.md) for version history.
+See the [changelog](CHANGELOG.md) and [v0.2 implementation notes and development plan (Korean)](docs/v0.2.md).
 
 - `Caffeinate.xcodeproj`: macOS app, shared scheme and unit test target
 - `Tests/`: Bundle and session tests using simulated power requests

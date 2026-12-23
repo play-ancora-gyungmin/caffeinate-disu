@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Retry startup three times at 300 ms intervals. If all four attempts fail, request child termination and quit after the alert is dismissed. The menu still offers retries for unexpected exits and stop failures.
+
 ## 0.2.0 (2026-12-19)
 
 - Added an Xcode project, shared scheme and tests. The app requires macOS 14 or later.
